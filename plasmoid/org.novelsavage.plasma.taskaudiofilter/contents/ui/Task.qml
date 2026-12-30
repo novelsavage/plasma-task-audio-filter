@@ -572,6 +572,8 @@ PlasmaCore.ToolTipArea {
 
             active: task.highlighted
             enabled: true
+            // 28pxなど標準外の大きさが22pxへ切り下げられるのを防ぐ
+            roundToIconSize: false
 
             source: task.model.decoration
         }
@@ -591,9 +593,10 @@ PlasmaCore.ToolTipArea {
 
                 PropertyChanges {
                     iconBox.anchors.leftMargin: 0
-                    iconBox.width: Math.min(task.parent.minimumWidth, tasksRoot.height)
+                    // 上下の余白が広いテーマでも正方形に保ち、バッジをアイコンの角に合わせる
+                    iconBox.width: Math.min(iconBox.height, Math.min(task.parent.minimumWidth, tasksRoot.height)
                         - iconBox.adjustMargin(true, task.width, taskFrame.margins.left)
-                        - iconBox.adjustMargin(true, task.width, taskFrame.margins.right)
+                        - iconBox.adjustMargin(true, task.width, taskFrame.margins.right))
                 }
             }
         ]
