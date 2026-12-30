@@ -152,9 +152,9 @@ def install():
     version = subprocess.check_output(
         ["dpkg-query", "-W", "-f=${Version}", "plasma-desktop"], text=True
     )
-    if not version.split(":")[-1].startswith("6.6.6-"):
+    if not version.split(":")[-1].startswith("6.6.7-"):
         raise RuntimeError(
-            "This package was verified against Plasma 6.6.6. Rebase before installing on "
+            "This package was verified against Plasma 6.6.7. Rebase before installing on "
             + version
         )
     widgets = listing()

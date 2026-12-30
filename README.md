@@ -27,7 +27,7 @@ Google KeepとGoogleカレンダーが、通常のChromeの音声インジケー
 
 ## 実装
 
-ベースは[KDE plasma-desktop v6.6.6のtaskmanager](https://github.com/KDE/plasma-desktop/tree/v6.6.6/applets/taskmanager)です。元のファイルの著作権・SPDX表記を維持しています。
+ベースは[KDE plasma-desktop v6.6.7のtaskmanager](https://github.com/KDE/plasma-desktop/tree/v6.6.7/applets/taskmanager)です。元のファイルの著作権・SPDX表記を維持しています。
 
 - `contents/ui/code/AudioFilter.js`で2つのChromeアプリIDを判定します。
 - `Task.qml`は除外対象の音声ストリームを空にし、表示と音声ミュートの関連付けを抑えます。アプリIDが遅れて確定した場合にも再評価します。
@@ -40,7 +40,7 @@ Google KeepとGoogleカレンダーが、通常のChromeの音声インジケー
 
 ## 対応範囲
 
-Kubuntu / Plasma **6.6.6**で検証しました。バージョン違いでの新規インストールはスクリプトが止めます。インストール済みのウィジェットは更新後も残るため、Plasma更新時には上流QML・内部APIとの互換性確認が必要です。更新後に問題が出た場合は`restore`で標準版へ戻せます。
+Kubuntu / Plasma **6.6.7**で検証しました。バージョン違いでの新規インストールはスクリプトが止めます。インストール済みのウィジェットは更新後も残るため、Plasma更新時には上流QML・内部APIとの互換性確認が必要です。更新後に問題が出た場合は`restore`で標準版へ戻せます。
 
 Chromeの個別タブ・個別ウィンドウの音源を判別するものではありません。通常のChromeのウィンドウ間で表示が共有される問題には、標準版と同じ制約があります。
 
